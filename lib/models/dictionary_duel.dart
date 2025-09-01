@@ -72,7 +72,7 @@ class DictionaryDuel extends Game {
   }
 
   static double getMultiplier(DictionaryDuelState gameState) {
-    return 1 + gameState.roundCount / 10;
+    return 1 + gameState.roundCount / 5;
   }
 
   void calculateResults(DictionaryDuelState gameState, List<Player> players) {

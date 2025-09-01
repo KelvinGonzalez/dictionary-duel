@@ -51,8 +51,7 @@ class HomePage extends StatelessWidget {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => GamePage(
-                                        host: GameManager.instance.player)));
+                                    builder: (context) => const GamePage()));
                           }
                         }
                       },

@@ -9,9 +9,7 @@ import 'package:fire_game_infra/fire_game_infra.dart';
 import 'package:flutter/material.dart';
 
 class GamePage extends StatefulWidget {
-  final Player host;
-
-  const GamePage({super.key, required this.host});
+  const GamePage({super.key});
 
   @override
   State<GamePage> createState() => _GamePageState();
@@ -141,6 +139,11 @@ class _GamePageState extends State<GamePage> {
             "Your guess was ${capitalize(guess.$1)}",
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
+        if (firstGuess != null && guess != null)
+          Text(
+            "The other player has ${max(timerDuration - (Timestamp.now().seconds - firstGuess.value.$2.seconds), 0)} seconds remaining",
+            textAlign: TextAlign.center,
+          ),
         const SizedBox(height: 8.0),
         Text(capitalize(removeWordFromSentence(
             gameState.currentWord!, gameState.currentSentence!))),
@@ -204,7 +207,8 @@ class _GamePageState extends State<GamePage> {
       RoomDataGameState<DictionaryDuelState> roomData,
       GameManager gameManager) {
     if (roomData.players.length < 2) return const SizedBox.shrink();
-    final wordIsReady = gameManager.player == widget.host && _nextWord != null;
+    final wordIsReady =
+        gameManager.player == roomData.host && _nextWord != null;
     return Column(mainAxisSize: MainAxisSize.min, children: [
       Text("The word was ${capitalize(roomData.gameState.currentWord ?? "")}",
           style: const TextStyle(
@@ -262,7 +266,7 @@ class _GamePageState extends State<GamePage> {
                         },
                         child: const Text("Start Game")),
                   if (!roomData.hasRequiredPlayers)
-                    Text("ID: ${widget.host.id}"),
+                    Text("ID: ${roomData.host.id}"),
                 ],
               );
             }, gameStartedBuilder: (context, roomData, gameManager) {

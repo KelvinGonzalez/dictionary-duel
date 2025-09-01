@@ -41,13 +41,7 @@ Future<bool> promptAgreeToTerms(BuildContext context) async {
             ),
             actions: <Widget>[
               TextButton(
-                child: const Text('I Decline'),
-                onPressed: () {
-                  Navigator.of(context).pop(false);
-                },
-              ),
-              TextButton(
-                child: const Text('I Accept'),
+                child: const Text('I Understand'),
                 onPressed: () {
                   Navigator.of(context).pop(true);
                 },

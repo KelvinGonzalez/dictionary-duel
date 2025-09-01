@@ -82,18 +82,22 @@ Future<String?> getSentenceFromWord(String word) async {
 double getWordEditSimilarity(String a, String b) =>
     TermSimilarity.editSimilarities(a, [b]).first.similarity;
 
-String removeWordFromSentence(String word, String sentence) {
+String getMostSimilarWordInSentence(String word, String sentence) {
   final wordsInSentence = sentence
       .split(RegExp(r'\s+'))
       .map((w) => w.replaceAll(RegExp(r'[.,?!:;"()]'), '').toLowerCase());
   final similarities = wordsInSentence.map((w) {
     return (w, getWordEditSimilarity(word, w));
   }).toList();
-  final minSimilarity = maxBy(similarities, (e) => e.$2)?.$1 ?? "";
-  final emptyWord = List.filled(minSimilarity.length, "_").join("");
+  final maxSimilarity = maxBy(similarities, (e) => e.$2)?.$1 ?? "";
+  return maxSimilarity;
+}
+
+String removeWordFromSentence(String word, String sentence) {
+  final emptyWord = List.filled(word.length, "_").join("");
   return sentence
-      .replaceAll(minSimilarity, emptyWord)
-      .replaceAll(capitalize(minSimilarity), emptyWord);
+      .replaceAll(word, emptyWord)
+      .replaceAll(capitalize(word), emptyWord);
 }
 
 Future<String> getRandomWord([Random? random]) async {
@@ -124,7 +128,7 @@ Future<(String, String)> getRandomWordWithMatch([Random? random]) async {
     word = await getRandomWord(random);
     sentence = await getSentenceFromWord(word);
   } while (sentence == null);
-  return (word, sentence);
+  return (getMostSimilarWordInSentence(word, sentence), sentence);
 }
 
 String capitalize(String word) {

@@ -25,11 +25,10 @@ class RoomsPage extends StatelessWidget {
               builder: (context, rooms) {
                 rooms.forEach((e) {
                   if (e.lastUpdateTimestamp
-                              .toDate()
-                              .add(const Duration(hours: 1))
-                              .compareTo(DateTime.now()) <
-                          0 ||
-                      e.playerCount == 0) {
+                          .toDate()
+                          .add(const Duration(hours: 1))
+                          .compareTo(DateTime.now()) <
+                      0) {
                     e.document.reference.delete();
                   }
                 });
@@ -43,6 +42,10 @@ class RoomsPage extends StatelessWidget {
                                 .compareTo(DateTime.now()) >
                             0)
                     .toList();
+                if (filteredRooms.isEmpty) {
+                  return const Center(
+                      child: Text("No rooms currently available"));
+                }
                 return ListView.builder(
                     itemCount: filteredRooms.length,
                     itemBuilder: (_, i) {
@@ -63,8 +66,7 @@ class RoomsPage extends StatelessWidget {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (context) =>
-                                          GamePage(host: room.host)));
+                                      builder: (context) => const GamePage()));
                             }
                           },
                         ),
